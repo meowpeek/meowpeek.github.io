@@ -219,6 +219,15 @@
       color: var(--text-secondary);
     }
 
+    /* App 內 WebView 透過 privacy.html#app 開啟時隱藏網站頂部導覽，維持原生內頁體驗（純 CSS、免 JS） */
+    #app:target .topbar {
+      display: none;
+    }
+
+    #app:target {
+      padding-top: 12px;
+    }
+
     @media (min-width: 600px) {
       .container {
         padding: 32px 24px 64px;
@@ -230,7 +239,7 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="container" id="app">
     <header class="topbar">
       <a class="brand" href="./index.html">
         <span class="brand-icon" aria-hidden="true">
@@ -251,21 +260,21 @@
       <h1>偷喵（MeowPeek）隱私權政策</h1>
       <p class="meta">最後更新日期：2026 年 12 月 1 日 ｜ 適用版本：Google Play 正式版 v1.0</p>
       <div class="summary-box">
-        <strong>核心承諾：</strong>偷喵（Google Play 正式版）<strong>不申請網路存取權限</strong>、不內建廣告或分析追蹤 SDK、無帳號登入系統。您透過通知存取權保存的所有訊息紀錄、頭像快取與通知設定，<strong>100% 僅存放於您的手機本機</strong>，絕不上傳雲端或分享給任何第三方。
+        <strong>核心承諾：</strong>偷喵（Google Play 正式版）不內建廣告或分析追蹤 SDK、無帳號登入系統。您透過通知存取權保存的所有訊息紀錄、頭像快取與通知設定，<strong>100% 僅存放於您的手機本機</strong>，絕不自動上傳雲端或分享給任何第三方；網路權限僅用於載入官網說明頁，以及在您主動點擊「送出回報」時傳送您確認過的問題回饋。
       </div>
     </section>
 
     <main>
       <section class="card">
-        <h2><span class="section-num">1</span>我們不會收集或分享您的資料</h2>
+        <h2><span class="section-num">1</span>資料本機存放與網路使用範圍</h2>
         <p>偷喵是一款以本機運行為核心的 Android 通知管理工具。於 Google Play 發布之正式版本中：</p>
         <ul>
-          <li><strong>零網路存取權限</strong>：應用程式本體未宣告 <code>INTERNET</code> 權限，無法在背景將您的資料傳輸至外部伺服器。</li>
-          <li><strong>無第三方追蹤</strong>：未串接任何廣告聯播網、行為分析 SDK 或遠端當機回報 SDK，亦不讀取廣告識別碼（Advertising ID）。</li>
-          <li><strong>不收集亦不分享</strong>：開發者無法存取您手機內的任何聊天室名稱、發送者姓名、訊息內容或通知頭像。</li>
+          <li><strong>訊息紀錄 100% 僅存本機</strong>：開發者無法存取您手機內的任何聊天室名稱、發送者姓名、訊息內容或通知頭像，應用程式亦絕不會在背景自動上傳任何紀錄。</li>
+          <li><strong>網路權限最小化用途</strong>：應用程式宣告 <code>INTERNET</code> 權限，僅限用於您主動點擊開啟本官網（<code>meowpeek.github.io</code>）的隱私權政策與說明頁面，以及您於「問題回報」頁主動點擊「送出回報」時傳送回饋內容。</li>
+          <li><strong>無第三方追蹤或廣告</strong>：目前版本未串接任何廣告聯播網、行為分析 SDK 或遠端當機回報 SDK，亦不讀取廣告識別碼（Advertising ID）。</li>
         </ul>
         <div class="note">
-          本網頁為純靜態 HTML 頁面，亦不使用 Cookie 或第三方追蹤腳本。若未來版本因新增雲端或付費功能而需要網路權限，我們將事前更新本隱私權政策並於應用程式內明確告知。
+          本網頁為純靜態 HTML 頁面，不使用 Cookie 或第三方追蹤腳本。若未來版本因新增付費功能或廣告而變更資料處理方式，我們將事前更新本隱私權政策並於應用程式與商店頁面明確告知。
         </div>
       </section>
 
@@ -294,6 +303,7 @@
         <ul>
           <li><strong>通知存取權（<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>）</strong>：核心必要權限，用於讀取 LINE 系統通知並在您設為「不通知」時協助清除通知列快訊。</li>
           <li><strong>發送通知權限（<code>POST_NOTIFICATIONS</code>，Android 13+）</strong>：用於針對設為「通知」的聊天室發送偷喵訊息通知。</li>
+          <li><strong>網路存取權限（<code>INTERNET</code>）</strong>：僅用於在您主動開啟官網隱私權政策／說明頁面，以及在您主動點擊「送出回報」時經 HTTPS 加密傳送問題回饋；不會於背景自動上傳任何聊天紀錄。</li>
           <li><strong>精準套件查詢（<code>&lt;queries&gt;</code>）</strong>：僅宣告查詢單一目標套件 <code>jp.naver.line.android</code>，用以支援點擊通知跳轉與顯示技術診斷版本；絕不申請全域套件查詢（<code>QUERY_ALL_PACKAGES</code>）、無障礙服務（<code>AccessibilityService</code>）、通訊錄、簡訊或定位權限。</li>
         </ul>
       </section>
@@ -310,10 +320,11 @@
 
       <section class="card">
         <h2><span class="section-num">6</span>問題回報與去識別化診斷資訊</h2>
-        <p>偷喵絕不在背景自動上傳任何錯誤日誌或使用紀錄。當您主動使用設定頁的「問題回報與診斷資訊」功能時：</p>
+        <p>偷喵絕不在背景自動上傳任何錯誤日誌或使用紀錄。僅當您主動使用設定頁的「回報問題與診斷資訊」並點擊「送出回報」時：</p>
         <ul>
-          <li>畫面會先完整預覽去識別化技術狀態文字（僅含 App 版本、Android 版本、裝置型號、權限狀態、聊天室規則純數字統計與匿名異常代碼），<strong>絕不包含任何聊天室名稱、發送者姓名、訊息內文或圖片</strong>。</li>
-          <li>需由您確認預覽內容後，自行透過複製、電子郵件或外部網頁表單送出。您主動提供給開發者的回饋內容與聯絡資訊，僅用於排查異常與回覆您的問題，不會作為其他用途或提供給第三方。</li>
+          <li><strong>您可先完整預覽並自由選擇</strong>：畫面會清楚呈現您填寫的問題類型、問題描述、選填的聯絡信箱，以及可選擇是否附上的去識別化技術狀態文字（僅含 App 版本、Android 版本、裝置型號、權限狀態、聊天室設定純數字統計與匿名異常代碼），<strong>絕不包含任何聊天室名稱、發送者姓名、訊息內文或圖片</strong>。</li>
+          <li><strong>加密傳送與私密保存</strong>：您點擊送出後，上述回饋內容會透過加密連線（HTTPS）傳送至開發者的私人問題追蹤系統（非公開頁面），僅用於排查異常與回覆您的問題，絕不會公開顯示、販售或分享給任何第三方。</li>
+          <li><strong>刪除回報紀錄</strong>：若您希望刪除先前主動提交之問題回報內容或聯絡信箱，隨時可透過第 9 節之開發者信箱聯繫我們辦理刪除。</li>
         </ul>
       </section>
 
